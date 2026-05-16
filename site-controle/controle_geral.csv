@@ -1,0 +1,4 @@
+id,data,tipo,categoria,descricao,quantidade,valor,responsavel,setor,status,observacoes
+R001,2026-05-15,Entrada,Insumo,Recebimento de luvas M,50,380.00,Mariana Costa,Almoxarifado,Concluído,Lote LVM-2026-05
+R002,2026-05-15,Saída,Medicamento,Dispensação de soro fisiológico,12,240.00,Paulo Mendes,Farmácia,Concluído,Destinado à Clínica Médica
+R003,2026-05-15,Feito,Procedimento,Higienização de leitos,8,0.00,Equipe Limpeza,Internação,Concluído,Turno da manhã

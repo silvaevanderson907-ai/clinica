@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Controle Único - Entradas, Saídas e Feitos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Controle Único</h1>
+      <p>Registre o que entra, o que sai e o que foi feito.</p>
+    </header>
+
+    <section class="card">
+      <h2>Novo registro</h2>
+      <form id="registro-form" class="grid">
+        <label>Data
+          <input type="date" id="data" required>
+        </label>
+
+        <label>Tipo
+          <select id="tipo" required>
+            <option value="Entrada">Entrada</option>
+            <option value="Saída">Saída</option>
+            <option value="Feito">Feito</option>
+          </select>
+        </label>
+
+        <label>Categoria
+          <input type="text" id="categoria" placeholder="Ex: Insumo, Medicamento, Procedimento" required>
+        </label>
+
+        <label>Descrição
+          <input type="text" id="descricao" placeholder="O que aconteceu" required>
+        </label>
+
+        <label>Quantidade
+          <input type="number" id="quantidade" min="0" value="1" required>
+        </label>
+
+        <label>Valor (R$)
+          <input type="text" id="valor" inputmode="decimal" placeholder="0,00" value="0,00">
+        </label>
+
+        <label>Responsável
+          <input type="text" id="responsavel" placeholder="Nome da pessoa responsável" required>
+        </label>
+
+        <label>Setor
+          <input type="text" id="setor" placeholder="Ex: Farmácia, Almoxarifado, UTI" required>
+        </label>
+
+        <label>Status
+          <select id="status" required>
+            <option value="Concluído">Concluído</option>
+            <option value="Pendente">Pendente</option>
+            <option value="Em andamento">Em andamento</option>
+          </select>
+        </label>
+
+        <label class="full">Observações
+          <textarea id="observacoes" rows="2" placeholder="Detalhes adicionais"></textarea>
+        </label>
+
+        <div class="actions full">
+          <button type="submit" class="btn primary">Salvar registro</button>
+          <button type="button" id="limpar" class="btn">Limpar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Filtros e resumo</h2>
+      <div class="filters">
+        <label>Tipo
+          <select id="filtro-tipo">
+            <option value="Todos">Todos</option>
+            <option value="Entrada">Entrada</option>
+            <option value="Saída">Saída</option>
+            <option value="Feito">Feito</option>
+          </select>
+        </label>
+
+        <label>Status
+          <select id="filtro-status">
+            <option value="Todos">Todos</option>
+            <option value="Concluído">Concluído</option>
+            <option value="Pendente">Pendente</option>
+            <option value="Em andamento">Em andamento</option>
+          </select>
+        </label>
+
+        <label>Buscar
+          <input type="text" id="filtro-busca" placeholder="Descrição, categoria, setor, responsável">
+        </label>
+      </div>
+
+      <div class="summary" id="resumo"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Tipo</th>
+              <th>Categoria</th>
+              <th>Descrição</th>
+              <th>Qtd</th>
+              <th>Valor</th>
+              <th>Responsável</th>
+              <th>Setor</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-registros"></tbody>
+        </table>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="exportar-csv" class="btn primary">Exportar CSV</button>
+        <button type="button" id="apagar-tudo" class="btn danger">Apagar tudo</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
